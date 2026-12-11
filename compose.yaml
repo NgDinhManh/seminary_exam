@@ -1,0 +1,19 @@
+services:
+  app:
+    image: seminary-exam:1.1.1
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SEMINARY_PORT:-8287}:80"
+    environment:
+      APP_URL: "http://localhost:${SEMINARY_PORT:-8287}"
+    env_file:
+      - path: ./seminary-mail.env
+        required: false
+    volumes:
+      - seminary-data:/var/www/html/storage
+
+volumes:
+  seminary-data:
+

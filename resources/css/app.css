@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+    --font-display: "Lora", Georgia, serif;
+    --color-paper: #f7f5ef;
+    --color-ink: #242d28;
+    --color-muted: #55635a;
+    --color-line: #dedfd5;
+    --color-pine: #245443;
+    --color-pine-dark: #173e31;
+    --color-mist: #eaf1ea;
+}
+
+@layer base {
+    body { @apply bg-paper text-ink antialiased; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-pine; }
+}
+
+@layer components {
+    .panel { @apply rounded-xl border border-line bg-white; }
+    .control { @apply mt-2 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink; }
+    .button { @apply inline-flex min-h-10 items-center justify-center rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-pine hover:bg-mist disabled:cursor-not-allowed disabled:opacity-55; }
+    .button-primary { @apply border-pine bg-pine text-white hover:border-pine-dark hover:bg-pine-dark; }
+    .label { @apply block text-sm font-semibold text-ink; }
+}
